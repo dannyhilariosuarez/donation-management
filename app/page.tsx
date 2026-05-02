@@ -1,3 +1,4 @@
+import { DonationForm } from "@/components/donation-form";
 import { DonationsTable } from "@/components/donations-table";
 import { FilterBar } from "@/components/filter-bar";
 import { PaymentMethodBreakdown } from "@/components/payment-method-breakdown";
@@ -51,6 +52,7 @@ export default async function Home({ searchParams }: PageProps) {
       <h1 className="text-3xl font-bold tracking-tight text-gray-900">
         Donation Manager
       </h1>
+      <DonationForm />
       <StatsCards stats={stats} />
       <PaymentMethodBreakdown byPaymentMethod={stats.byPaymentMethod} />
       <FilterBar status={status} paymentMethod={paymentMethod} />

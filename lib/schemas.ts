@@ -27,3 +27,12 @@ export type PaymentMethod = z.infer<typeof PaymentMethodSchema>;
 export type DonationStatus = z.infer<typeof DonationStatusSchema>;
 export type CreateDonation = z.infer<typeof CreateDonationSchema>;
 export type UpdateStatus = z.infer<typeof UpdateStatusSchema>;
+
+export function isDonationStatus(value: unknown): value is DonationStatus {
+  return (
+    value === "new" ||
+    value === "pending" ||
+    value === "success" ||
+    value === "failure"
+  );
+}

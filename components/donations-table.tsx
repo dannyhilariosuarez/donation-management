@@ -1,6 +1,7 @@
 import type { Donation } from "@prisma/client";
+import { StatusCell } from "@/components/status-cell";
 import { formatCurrency, formatDate } from "@/lib/format";
-import type { DonationStatus } from "@/lib/schemas";
+import { isDonationStatus, type DonationStatus } from "@/lib/schemas";
 
 interface DonationsTableProps {
   donations: Donation[];
@@ -61,7 +62,11 @@ export function DonationsTable({ donations }: DonationsTableProps) {
               <td className="px-4 py-3 text-sm text-gray-700">{d.nonprofitId}</td>
               <td className="px-4 py-3 text-sm text-gray-700">{d.donorId}</td>
               <td className="px-4 py-3 text-sm">
-                <span className={badgeClasses(d.status)}>{d.status}</span>
+                {isDonationStatus(d.status) ? (
+                  <StatusCell uuid={d.uuid} status={d.status} />
+                ) : (
+                  <span className={badgeClasses(d.status)}>{d.status}</span>
+                )}
               </td>
               <td className="px-4 py-3 text-sm text-gray-500 whitespace-nowrap">
                 {formatDate(d.createdAt)}
