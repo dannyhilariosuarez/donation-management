@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Donation {
+  uuid          String   @id
+  amount        Int
+  currency      String   @default("USD")
+  paymentMethod String
+  nonprofitId   String
+  donorId       String
+  status        String   @default("new")
+  createdAt     DateTime
+  updatedAt     DateTime @updatedAt
+}
