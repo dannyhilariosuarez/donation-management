@@ -2,7 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Donation Management",
+  title: "Donation Manager",
   description: "Donation processor and internal dashboard",
 };
 
