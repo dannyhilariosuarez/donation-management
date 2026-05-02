@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { getDonationByUuid, updateStatus } from "@/lib/donations";
 import { DonationStatusSchema, UpdateStatusSchema } from "@/lib/schemas";
 import { canTransition } from "@/lib/transitions";
+import { emitWebhook } from "@/lib/webhooks";
 
 interface RouteContext {
   params: Promise<{ uuid: string }>;
@@ -79,6 +80,9 @@ export async function PATCH(
     }
 
     const updated = await updateStatus(uuid, target);
+    if (target === "success" || target === "failure") {
+      emitWebhook(`donation.${target}`, updated);
+    }
     return NextResponse.json(updated, { status: 200 });
   } catch (err) {
     console.error(err);
